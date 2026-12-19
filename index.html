@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silent Night — ASCII Code Nativity Greeting</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Script, Serif, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #0c1428 0%, #060912 70%, #03050a 100%);
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-body {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Terminal / Code-Card Container */
+    .code-card {
+      width: 100%;
+      max-width: 1120px;
+      background: #060912;
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow:
+        0 28px 65px -15px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(251, 191, 36, 0.1),
+        0 0 42px rgba(56, 189, 248, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Subtle Terminal Header Bar */
+    .terminal-bar {
+      background: rgba(12, 18, 34, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Responsive 16:9 Canvas Stage */
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060912;
+      overflow: hidden;
+    }
+
+    canvas#asciiCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Replay Button */
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: rgba(251, 191, 36, 0.6);
+      color: #fef3c7;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.2);
+    }
+
+    .replay-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Greeting Footer */
+    .greeting-footer {
+      background: linear-gradient(180deg, rgba(8, 13, 26, 0.95) 0%, rgba(6, 9, 18, 1) 100%);
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding: clamp(18px, 3vw, 28px) clamp(20px, 4vw, 40px);
+      text-align: center;
+    }
+
+    .greeting-glow {
+      text-shadow: 0 0 24px rgba(251, 191, 36, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Centered Code-Card Greeting -->
+  <main class="code-card">
+    <!-- Subtle Code-Card Header with Single Replay Draw Button -->
+    <div class="terminal-bar">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400/75"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400/75"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-slate-500/75"></span>
+        <span class="font-mono-code text-[11px] sm:text-xs text-slate-400 ml-2 tracking-wide">
+          nativity_scene.ascii
+        </span>
+      </div>
+
+      <button id="btnReplay" class="replay-btn font-mono-code" title="Replay layer-by-layer ASCII drawing">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Replay Draw</span>
+      </button>
+    </div>
+
+    <!-- Pure ASCII Code-Rendered Nativity Canvas -->
+    <div id="canvasStage" class="canvas-stage">
+      <canvas id="asciiCanvas"></canvas>
+    </div>
+
+    <!-- Clean Heartfelt Christmas Greeting Below the Scene -->
+      <h1 class="font-script text-4xl sm:text-5xl md:text-6xl text-amber-200 greeting-glow leading-tight">
+        Merry Christmas
+      </h1>
+      <p class="font-serif-body italic text-base sm:text-lg md:text-xl text-slate-200/90 mt-1.5 max-w-2xl mx-auto leading-relaxed">
+        May the quiet light of Bethlehem bring peace, warmth, and joy to your home.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * PURE ASCII CODE-RENDERED CHRISTMAS NATIVITY GREETING CARD
+     * ============================================================================
+     * Procedurally renders the complete Nativity scene into a high-resolution
+     * offscreen buffer, samples each cell's RGB & luminance, and paints crisp
+     * colored monospace ASCII characters onto a HiDPI HTML5 Canvas.
+     */
+
+    const LOGICAL_W = 1200;
+    const LOGICAL_H = 675; // 16:9 aspect ratio
+
+    // ASCII Sampling Grid Resolution
+    const ASCII_COLS = 136;
+    const ASCII_ROWS = 56;
+
+    // Character ramp from dark to bright using expressive code symbols
+    const ASCII_RAMP = ' .:-~=+*o&%#@';
+    const SHIMMER_CHARS = ['*', '+', ':', '.', '~', '|', '/'];
+
+    // DOM References
+    const canvasStage = document.getElementById('canvasStage');
+    const canvas = document.getElementById('asciiCanvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+
+    // Offscreen Sampling Canvas
+    const offCanvas = document.createElement('canvas');
+    offCanvas.width = ASCII_COLS;
+    offCanvas.height = ASCII_ROWS;
+    const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+
+    // Animation & Scene State
+    const state = {
+      time: 0,
+      drawProgress: 0.0, // Starts with a smooth draw-in on load
+      isReplaying: true,
+      stars: []
+    };
+
+    // Math Helpers
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp((x - e0) / (e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+
+    // Initialize Twinkling Bethlehem Sky Stars
+    function initStars() {
+      state.stars = [];
+      for (let i = 0; i < 110; i++) {
+        state.stars.push({
+          x: Math.random() * LOGICAL_W,
+          y: Math.random() * (LOGICAL_H * 0.56),
+          r: Math.random() * 2.2 + 1.1,
+          phase: Math.random() * Math.PI * 2,
+          speed: 1.0 + Math.random() * 2.2,
+          tint: Math.random() > 0.72 ? '#fde68a' : (Math.random() > 0.4 ? '#7dd3fc' : '#e0f2fe')
+        });
+      }
+    }
+
+    /**
+     * ============================================================================
+     * PROCEDURAL NATIVITY SCENE LAYERS (Drawn to offscreen buffer for ASCII)
+     * Layer Order for Replay Draw:
+     *   1. Sky, stars, rolling hills & distant lit village (0.00 -> 0.24)
+     *   2. Rustic wooden stable                            (0.20 -> 0.42)
+     *   3. Star of Bethlehem & volumetric light beam       (0.38 -> 0.60)
+     *   4. Baby Jesus in the wooden manger                 (0.56 -> 0.74)
+     *   5. Mary & Joseph                                   (0.70 -> 0.88)
+     *   6. Two shepherds & five fluffy sheep               (0.84 -> 1.00)
+     * ============================================================================
+     */
+
+    // 1. NIGHT SKY, TWINKLING STARS, ROLLING HILLS & DISTANT VILLAGE
+    function drawSkyAndHills(c, progress, t) {
+      const alpha = smoothstep(0.0, 0.24, progress);
+      if (alpha <= 0) return;
+
+      c.save();
+      c.globalAlpha = alpha;
+
+      // Deep midnight-blue sky gradient
+      const skyGrad = c.createLinearGradient(0, 0, 0, LOGICAL_H * 0.75);
+      skyGrad.addColorStop(0, '#040814');
+      skyGrad.addColorStop(0.5, '#0a1633');
+      skyGrad.addColorStop(1, '#142652');
+      c.fillStyle = skyGrad;
+      c.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+      // Twinkling stars
+      for (const s of state.stars) {
+        const tw = 0.35 + 0.65 * Math.sin(t * s.speed + s.phase);
+        c.fillStyle = s.tint;
+        c.globalAlpha = alpha * tw;
+        c.beginPath();
+        c.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.globalAlpha = alpha;
+
+      // Far Rolling Desert Hills
+      c.fillStyle = '#112248';
+      c.beginPath();
+      c.moveTo(0, 480);
+      c.bezierCurveTo(220, 395, 420, 420, 620, 455);
+      c.bezierCurveTo(840, 490, 1000, 385, 1200, 435);
+      c.lineTo(1200, LOGICAL_H);
+      c.lineTo(0, LOGICAL_H);
+      c.closePath();
+      c.fill();
+
+      // Distant Bethlehem Village Silhouette with warm lit windows
+      const village = [
+        { x: 115, y: 416, w: 38, h: 28, dome: true },
+        { x: 158, y: 422, w: 30, h: 24, dome: false },
+        { x: 194, y: 426, w: 28, h: 20, dome: true },
+        { x: 965, y: 408, w: 40, h: 30, dome: true },
+        { x: 1010, y: 414, w: 32, h: 24, dome: false },
+        { x: 1048, y: 405, w: 34, h: 32, dome: true },
+        { x: 1088, y: 418, w: 28, h: 22, dome: false }
+      ];
+
+      for (const h of village) {
+        c.fillStyle = '#0c1836';
+        c.fillRect(h.x, h.y, h.w, h.h);
+        if (h.dome) {
+          c.beginPath();
+          c.arc(h.x + h.w / 2, h.y, h.w * 0.4, Math.PI, 0);
+          c.fill();
+        }
+        // Lit golden windows
+        c.fillStyle = '#fde047';
+        c.fillRect(h.x + h.w * 0.28, h.y + h.h * 0.35, 6, 7);
+        if (h.w > 32) {
+          c.fillRect(h.x + h.w * 0.62, h.y + h.h * 0.35, 6, 7);
+        }
+      }
+
+      // Midground Hill
+      c.fillStyle = '#16203a';
+      c.beginPath();
+      c.moveTo(0, 515);
+      c.bezierCurveTo(300, 465, 580, 495, 880, 475);
+      c.bezierCurveTo(1050, 465, 1140, 488, 1200, 500);
+      c.lineTo(1200, LOGICAL_H);
+      c.lineTo(0, LOGICAL_H);
+      c.closePath();
+      c.fill();
+
+      // Foreground Ground Plane
+      const groundGrad = c.createLinearGradient(0, 535, 0, LOGICAL_H);
+      groundGrad.addColorStop(0, '#2a2330');
+      groundGrad.addColorStop(0.5, '#1b1724');
+      groundGrad.addColorStop(1, '#0e0c16');
+      c.fillStyle = groundGrad;
+      c.beginPath();
+      c.moveTo(0, 550);
+      c.quadraticCurveTo(600, 520, 1200, 555);
+      c.lineTo(1200, LOGICAL_H);
+      c.lineTo(0, LOGICAL_H);
+      c.closePath();
+      c.fill();
+
+      c.restore();
+    }
+
+    // 2. RUSTIC WOODEN STABLE
+    function drawStable(c, progress, t) {
+      const alpha = smoothstep(0.20, 0.42, progress);
+      if (alpha <= 0) return;
+
+      c.save();
+      c.globalAlpha = alpha;
+
+      // Warm interior glow
+      const pulse = 0.92 + 0.08 * Math.sin(t * 2.4);
+      const innerGlow = c.createRadialGradient(600, 500, 20, 600, 485, 220);
+      innerGlow.addColorStop(0, `rgba(251, 191, 36, ${0.42 * pulse})`);
+      innerGlow.addColorStop(0.6, `rgba(180, 83, 9, ${0.18 * pulse})`);
+      innerGlow.addColorStop(1, 'rgba(10, 15, 30, 0)');
+      c.fillStyle = innerGlow;
+      c.beginPath();
+      c.moveTo(395, 565);
+      c.lineTo(395, 365);
+      c.lineTo(600, 255);
+      c.lineTo(805, 365);
+      c.lineTo(805, 565);
+      c.closePath();
+      c.fill();
+
+      // Left & Right Wooden Support Posts
+      c.fillStyle = '#92542b';
+      c.fillRect(395, 355, 22, 215);
+      c.fillRect(783, 355, 22, 215);
+
+      // Diagonal Roof Braces
+      c.fillStyle = '#a16207';
+      c.beginPath();
+      c.moveTo(417, 415); c.lineTo(472, 355); c.lineTo(488, 355); c.lineTo(417, 434);
+      c.closePath();
+      c.fill();
+
+      c.beginPath();
+      c.moveTo(783, 415); c.lineTo(728, 355); c.lineTo(712, 355); c.lineTo(783, 434);
+      c.closePath();
+      c.fill();
+
+      // Horizontal Crossbeam
+      c.fillStyle = '#854d0e';
+      c.fillRect(388, 352, 424, 18);
+
+      // Pitched Timber Roof
+      c.fillStyle = '#b45309';
+      c.beginPath();
+      c.moveTo(345, 385);
+      c.lineTo(600, 245);
+      c.lineTo(855, 385);
+      c.lineTo(838, 404);
+      c.lineTo(600, 274);
+      c.lineTo(362, 404);
+      c.closePath();
+      c.fill();
+
+      // Golden Starlight Rim on Roof Ridge
+      c.strokeStyle = '#fde047';
+      c.lineWidth = 5;
+      c.beginPath();
+      c.moveTo(348, 383);
+      c.lineTo(600, 245);
+      c.lineTo(852, 383);
+      c.stroke();
+
+      c.restore();
+    }
+
+    // 3. STAR OF BETHLEHEM & VOLUMETRIC LIGHT BEAM
+    function drawStarAndBeam(c, progress, t) {
+      const alpha = smoothstep(0.38, 0.60, progress);
+      if (alpha <= 0) return;
+
+      const sx = 600;
+      const sy = 96;
+      const pulse = 0.9 + 0.1 * Math.sin(t * 2.8);
+
+      c.save();
+      c.globalAlpha = alpha;
+
+      // Volumetric Golden Light Beam shining down onto the manger
+      const beamGrad = c.createLinearGradient(sx, sy, 600, 560);
+      beamGrad.addColorStop(0, `rgba(254, 240, 138, ${0.42 * pulse})`);
+      beamGrad.addColorStop(0.5, `rgba(251, 191, 36, ${0.18 * pulse})`);
+      beamGrad.addColorStop(1, 'rgba(251, 191, 36, 0.0)');
+      c.fillStyle = beamGrad;
+      c.beginPath();
+      c.moveTo(sx - 10, sy);
+      c.lineTo(sx + 10, sy);
+      c.lineTo(735, 575);
+      c.lineTo(465, 575);
+      c.closePath();
+      c.fill();
+
+      // Outer Star Halo
+      const halo = c.createRadialGradient(sx, sy, 4, sx, sy, 115 * pulse);
+      halo.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      halo.addColorStop(0.22, 'rgba(254, 240, 138, 0.78)');
+      halo.addColorStop(0.55, 'rgba(251, 191, 36, 0.25)');
+      halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      c.fillStyle = halo;
+      c.beginPath();
+      c.arc(sx, sy, 115 * pulse, 0, Math.PI * 2);
+      c.fill();
+
+      // 8-Point Star Rays
+      const draw4Point = (outerR, innerR, rot, color) => {
+        c.save();
+        c.translate(sx, sy);
+        c.rotate(rot);
+        c.fillStyle = color;
+        c.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / 4;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) c.moveTo(px, py);
+          else c.lineTo(px, py);
+        }
+        c.closePath();
+        c.fill();
+        c.restore();
+      };
+
+      draw4Point(48 * pulse, 9, Math.PI / 4, '#fde047');
+      draw4Point(82 * pulse, 11, 0, '#ffffff');
+
+      c.restore();
+    }
+
+    // 4. BABY JESUS IN THE MANGER
+    function drawMangerAndJesus(c, progress, t) {
+      const alpha = smoothstep(0.56, 0.74, progress);
+      if (alpha <= 0) return;
+
+      const cx = 600;
+      const cy = 528;
+      const pulse = 0.9 + 0.1 * Math.sin(t * 3.1);
+
+      c.save();
+      c.globalAlpha = alpha;
+
+      // Soft Warm Golden Halo around Baby Jesus
+      const halo = c.createRadialGradient(cx, cy - 18, 6, cx, cy - 18, 100 * pulse);
+      halo.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
+      halo.addColorStop(0.35, 'rgba(251, 191, 36, 0.5)');
+      halo.addColorStop(0.75, 'rgba(245, 158, 11, 0.15)');
+      halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      c.fillStyle = halo;
+      c.beginPath();
+      c.arc(cx, cy - 18, 100 * pulse, 0, Math.PI * 2);
+      c.fill();
+
+      // Golden Straw Bed
+      c.fillStyle = '#facc15';
+      c.beginPath();
+      c.moveTo(cx - 42, cy - 10);
+      c.quadraticCurveTo(cx, cy - 28, cx + 42, cy - 10);
+      c.lineTo(cx + 34, cy + 5);
+      c.lineTo(cx - 34, cy + 5);
+      c.closePath();
+      c.fill();
+
+      // Swaddled Baby Jesus Body (Bright White Linen)
+      c.fillStyle = '#ffffff';
+      c.beginPath();
+      c.ellipse(cx + 5, cy - 18, 25, 12, -0.08, 0, Math.PI * 2);
+      c.fill();
+
+      // Baby Jesus Head
+      c.fillStyle = '#fef08a';
+      c.beginPath();
+      c.arc(cx - 15, cy - 23, 11, 0, Math.PI * 2);
+      c.fill();
+
+      // Wooden Crossed-Leg Manger
+      c.fillStyle = '#a16207';
+      c.beginPath();
+      c.moveTo(cx - 30, cy + 2); c.lineTo(cx + 24, cy + 44);
+      c.lineTo(cx + 34, cy + 44); c.lineTo(cx - 20, cy + 2);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#854d0e';
+      c.beginPath();
+      c.moveTo(cx + 30, cy + 2); c.lineTo(cx - 24, cy + 44);
+      c.lineTo(cx - 34, cy + 44); c.lineTo(cx + 20, cy + 2);
+      c.closePath();
+      c.fill();
+
+      // Manger Trough
+      c.fillStyle = '#b45309';
+      c.beginPath();
+      c.moveTo(cx - 42, cy - 10);
+      c.lineTo(cx + 42, cy - 10);
+      c.lineTo(cx + 30, cy + 18);
+      c.lineTo(cx - 30, cy + 18);
+      c.closePath();
+      c.fill();
+
+      c.restore();
+    }
+
+    // 5. MARY (Left, kneeling in blue & white) & JOSEPH (Right, standing with glowing lantern)
+    function drawMaryAndJoseph(c, progress, t) {
+      const alpha = smoothstep(0.70, 0.88, progress);
+      if (alpha <= 0) return;
+
+      c.save();
+      c.globalAlpha = alpha;
+
+      // --- MARY (Kneeling on the left of the manger) ---
+      const mx = 508;
+      const my = 568;
+
+      // Deep Blue Mantle / Veil
+      c.fillStyle = '#2563eb';
+      c.beginPath();
+      c.moveTo(mx - 28, my);
+      c.bezierCurveTo(mx - 46, my - 58, mx - 28, my - 125, mx - 2, my - 142);
+      c.bezierCurveTo(mx + 16, my - 146, mx + 24, my - 128, mx + 18, my - 108);
+      c.bezierCurveTo(mx + 32, my - 72, mx + 36, my - 28, mx + 24, my);
+      c.closePath();
+      c.fill();
+
+      // Crisp White Inner Tunic Accent
+      c.fillStyle = '#f8fafc';
+      c.beginPath();
+      c.moveTo(mx + 4, my - 102);
+      c.quadraticCurveTo(mx + 26, my - 64, mx + 20, my - 4);
+      c.lineTo(mx + 2, my - 4);
+      c.quadraticCurveTo(mx + 2, my - 56, mx + 4, my - 102);
+      c.closePath();
+      c.fill();
+
+      // Mary's Head
+      c.fillStyle = '#fde68a';
+      c.beginPath();
+      c.ellipse(mx + 7, my - 120, 12.5, 14.5, 0.25, 0, Math.PI * 2);
+      c.fill();
+
+      // Blue Veil Top Highlight
+      c.fillStyle = '#38bdf8';
+      c.beginPath();
+      c.moveTo(mx - 8, my - 130);
+      c.quadraticCurveTo(mx + 9, my - 146, mx + 20, my - 128);
+      c.quadraticCurveTo(mx + 7, my - 130, mx - 8, my - 114);
+      c.closePath();
+      c.fill();
+
+      // --- JOSEPH (Standing/leaning gently on the right with lantern) ---
+      const jx = 694;
+      const jy = 568;
+
+      // Wooden Staff
+      c.strokeStyle = '#b45309';
+      c.lineWidth = 6;
+      c.beginPath();
+      c.moveTo(jx + 34, jy + 2);
+      c.lineTo(jx + 26, jy - 172);
+      c.stroke();
+
+      // Glowing Lantern hanging from staff
+      const lx = jx + 26;
+      const ly = jy - 152;
+      const flicker = 0.86 + 0.14 * Math.sin(t * 5.8);
+      const lGlow = c.createRadialGradient(lx, ly, 3, lx, ly, 46 * flicker);
+      lGlow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+      lGlow.addColorStop(0.35, 'rgba(253, 224, 71, 0.75)');
+      lGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      c.fillStyle = lGlow;
+      c.beginPath();
+      c.arc(lx, ly, 46 * flicker, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#fef08a';
+      c.fillRect(lx - 6, ly - 8, 12, 16);
+
+      // Joseph's Warm Earthy Cloak
+      c.fillStyle = '#92400e';
+      c.beginPath();
+      c.moveTo(jx - 26, jy);
+      c.bezierCurveTo(jx - 32, jy - 68, jx - 30, jy - 130, jx - 8, jy - 158);
+      c.bezierCurveTo(jx + 14, jy - 162, jx + 28, jy - 140, jx + 30, jy - 82);
+      c.lineTo(jx + 28, jy);
+      c.closePath();
+      c.fill();
+
+      // Ochre Inner Robe
+      c.fillStyle = '#d97706';
+      c.beginPath();
+      c.moveTo(jx - 22, jy);
+      c.bezierCurveTo(jx - 26, jy - 62, jx - 18, jy - 118, jx - 4, jy - 138);
+      c.lineTo(jx + 10, jy - 134);
+      c.lineTo(jx + 6, jy);
+      c.closePath();
+      c.fill();
+
+      // Joseph's Head
+      c.fillStyle = '#fde68a';
+      c.beginPath();
+      c.ellipse(jx - 4, jy - 160, 13, 15, -0.2, 0, Math.PI * 2);
+      c.fill();
+
+      // Headcloth
+      c.fillStyle = '#b45309';
+      c.beginPath();
+      c.moveTo(jx - 13, jy - 172);
+      c.quadraticCurveTo(jx + 10, jy - 180, jx + 16, jy - 154);
+      c.lineTo(jx + 13, jy - 132);
+      c.lineTo(jx + 2, jy - 138);
+      c.quadraticCurveTo(jx + 2, jy - 162, jx - 13, jy - 172);
+      c.closePath();
+      c.fill();
+
+      c.restore();
+    }
+
+    // 6. TWO SHEPHERDS WITH CROOKS & FIVE FLUFFY SHEEP
+    function drawSingleSheep(c, x, y, scale, facingRight, lyingDown) {
+      c.save();
+      c.translate(x, y);
+      c.scale(facingRight ? scale : -scale, scale);
+
+      if (!lyingDown) {
+        c.strokeStyle = '#94a3b8';
+        c.lineWidth = 4.5;
+        c.beginPath();
+        c.moveTo(-14, 5); c.lineTo(-15, 24);
+        c.moveTo(-5, 6);  c.lineTo(-5, 24);
+        c.moveTo(8, 6);   c.lineTo(9, 24);
+        c.moveTo(15, 5);  c.lineTo(16, 24);
+        c.stroke();
+      }
+
+      // Bright Creamy-White Fluffy Wool Body
+      c.fillStyle = '#f8fafc';
+      c.beginPath();
+      c.arc(-14, -2, 12, 0, Math.PI * 2);
+      c.arc(-3, -10, 14, 0, Math.PI * 2);
+      c.arc(11, -8, 13, 0, Math.PI * 2);
+      c.arc(18, 1, 10, 0, Math.PI * 2);
+      c.arc(4, 4, 13, 0, Math.PI * 2);
+      c.arc(-10, 5, 11, 0, Math.PI * 2);
+      c.fill();
+
+      // Head
+      c.fillStyle = '#cbd5e1';
+      c.beginPath();
+      c.ellipse(27, -5, 9, 6.5, 0.2, 0, Math.PI * 2);
+      c.fill();
+
+      c.restore();
+    }
+
+    function drawShepherdsAndSheep(c, progress) {
+      const alpha = smoothstep(0.84, 1.0, progress);
+      if (alpha <= 0) return;
+
+      c.save();
+      c.globalAlpha = alpha;
+
+      // --- LEFT SHEPHERD (Standing/approaching with curved crook) ---
+      const lx = 295;
+      const ly = 574;
+
+      c.strokeStyle = '#d97706';
+      c.lineWidth = 5;
+      c.beginPath();
+      c.moveTo(lx + 26, ly + 2);
+      c.lineTo(lx + 26, ly - 138);
+      c.arc(lx + 38, ly - 138, 12, Math.PI, 0.15, false);
+      c.stroke();
+
+      c.fillStyle = '#78716c';
+      c.beginPath();
+      c.moveTo(lx - 24, ly);
+      c.lineTo(lx - 18, ly - 118);
+      c.quadraticCurveTo(lx, ly - 130, lx + 20, ly - 118);
+      c.lineTo(lx + 24, ly);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#b45309';
+      c.beginPath();
+      c.moveTo(lx - 18, ly - 114);
+      c.lineTo(lx + 20, ly - 68);
+      c.lineTo(lx + 20, ly - 50);
+      c.lineTo(lx - 19, ly - 92);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#fde68a';
+      c.beginPath();
+      c.arc(lx + 2, ly - 136, 12, 0, Math.PI * 2);
+      c.fill();
+
+      // --- RIGHT SHEPHERD (Standing on right flank with curved crook) ---
+      const rx = 905;
+      const ry = 574;
+
+      c.strokeStyle = '#d97706';
+      c.lineWidth = 5;
+      c.beginPath();
+      c.moveTo(rx - 28, ry + 2);
+      c.lineTo(rx - 28, ry - 144);
+      c.arc(rx - 40, ry - 144, 12, 0, Math.PI * 1.15, true);
+      c.stroke();
+
+      c.fillStyle = '#78716c';
+      c.beginPath();
+      c.moveTo(rx - 22, ry);
+      c.lineTo(rx - 18, ry - 122);
+      c.quadraticCurveTo(rx, ry - 134, rx + 20, ry - 122);
+      c.lineTo(rx + 26, ry);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#b45309';
+      c.beginPath();
+      c.moveTo(rx - 17, ry - 118);
+      c.lineTo(rx + 20, ry - 68);
+      c.lineTo(rx + 20, ry - 50);
+      c.lineTo(rx - 18, ry - 94);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#fde68a';
+      c.beginPath();
+      c.arc(rx - 2, ry - 140, 12, 0, Math.PI * 2);
+      c.fill();
+
+      // --- FIVE FLUFFY SHEEP ---
+      drawSingleSheep(c, 190, 578, 0.96, true, false);
+      drawSingleSheep(c, 242, 594, 0.82, true, true);
+      drawSingleSheep(c, 372, 596, 0.78, true, true);
+      drawSingleSheep(c, 825, 594, 0.84, false, true);
+      drawSingleSheep(c, 995, 580, 0.96, false, false);
+
+      c.restore();
+    }
+
+    /**
+     * ============================================================================
+     * REAL-TIME ASCII CODE RASTERIZER
+     * ============================================================================
+     */
+    let viewW = 1120;
+    let viewH = 630;
+
+    function resizeCanvas() {
+      const rect = canvasStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      viewW = rect.width;
+      viewH = rect.height;
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function renderAsciiFrame(t) {
+      // 1. Draw procedural scene into offscreen sampling buffer
+      offCtx.save();
+      offCtx.setTransform(ASCII_COLS / LOGICAL_W, 0, 0, ASCII_ROWS / LOGICAL_H, 0, 0);
+      offCtx.fillStyle = '#060912';
+      offCtx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+      drawSkyAndHills(offCtx, state.drawProgress, t);
+      drawStable(offCtx, state.drawProgress, t);
+      drawStarAndBeam(offCtx, state.drawProgress, t);
+      drawMangerAndJesus(offCtx, state.drawProgress, t);
+      drawMaryAndJoseph(offCtx, state.drawProgress, t);
+      drawShepherdsAndSheep(offCtx, state.drawProgress);
+      offCtx.restore();
+
+      const pixels = offCtx.getImageData(0, 0, ASCII_COLS, ASCII_ROWS).data;
+
+      // 2. Clear main HiDPI canvas to deep midnight dark
+      ctx.fillStyle = '#060912';
+      ctx.fillRect(0, 0, viewW, viewH);
+
+      const cellW = viewW / ASCII_COLS;
+      const cellH = viewH / ASCII_ROWS;
+      const fontSize = Math.max(7, Math.min(cellW * 1.5, cellH * 1.06));
+
+      ctx.font = `600 ${fontSize.toFixed(1)}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (let row = 0; row < ASCII_ROWS; row++) {
+        for (let col = 0; col < ASCII_COLS; col++) {
+          const i = (row * ASCII_COLS + col) * 4;
+          const r = pixels[i];
+          const g = pixels[i + 1];
+          const b = pixels[i + 2];
+
+          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          if (lum < 0.045) continue;
+
+          let charIdx = Math.min(ASCII_RAMP.length - 1, Math.floor(lum * ASCII_RAMP.length));
+          let ch = ASCII_RAMP[charIdx];
+
+          // Subtle shimmering code characters inside the Star's golden light beam
+          const inBeamZone = row > 6 && row < 38 && Math.abs(col - ASCII_COLS / 2) < (row * 0.55 + 4);
+          if (inBeamZone && r > 120 && g > 95 && b < 110 && ((row * 31 + col * 17 + Math.floor(t * 4)) % 11 === 0)) {
+            ch = SHIMMER_CHARS[(row + col + Math.floor(t * 3)) % SHIMMER_CHARS.length];
+          }
+
+          if (ch === ' ') continue;
+
+          // Enhance vibrancy for crisp terminal readability
+          const outR = Math.min(255, Math.floor(r * 1.28 + 14));
+          const outG = Math.min(255, Math.floor(g * 1.25 + 14));
+          const outB = Math.min(255, Math.floor(b * 1.32 + 18));
+
+          ctx.fillStyle = `rgb(${outR},${outG},${outB})`;
+          ctx.fillText(ch, (col + 0.5) * cellW, (row + 0.5) * cellH);
+        }
+      }
+    }
+
+    function animate(timestamp) {
+      state.time = timestamp * 0.001;
+
+      if (state.isReplaying) {
+        state.drawProgress += 0.0052;
+        if (state.drawProgress >= 1.0) {
+          state.drawProgress = 1.0;
+          state.isReplaying = false;
+        }
+      }
+
+      renderAsciiFrame(state.time);
+      requestAnimationFrame(animate);
+    }
+
+    // Single Replay Draw Control
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      state.drawProgress = 0.0;
+      state.isReplaying = true;
+    });
+
+    // Boot Application
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = () => {
+      initStars();
+      resizeCanvas();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
